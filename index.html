@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<title> Name Greeting App by Ruchi </title>
+		<style>
+			* {text-align:center; font-size:60px; margin:auto;}
+			body {background-color:lightblue;}
+		</style>
+	</head>
+	<body>
+		<br/>
+		<h1> Name Greeting App </h1>
+		<br/>
+		<form onsubmit="show()">
+			<input type="text"	id="name"	placeholder="Enter Your Name"/>
+		<br/><br/>
+			<input type="submit"/>
+		</form>
+		
+		<br/>
+		<h2 id="msg"></h2>
+
+		
+		<script>
+			function show()
+			{
+			event.preventDefault();
+			let name= document.getElementById("name");
+			let msg= document.getElementById("msg");
+			
+
+			if (name.value === "")
+			{
+				alert("Name is Empty");
+				msg.innerHTML="";
+				name.focus();
+				return;
+			}
+			
+			let d= new Date();
+			let hr= d.getHours();
+			if(hr<12)
+				msg.innerHTML= "Good Morning " + name.value;
+			else if(hr<16)
+				msg.innerHTML= "Good Afternoon " + name.value;
+			else
+				msg.innerHTML= "Good Evening " + name.value;
+			}
+		</script>
+	</body>
+</html>
